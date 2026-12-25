@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Channels for X</title>
+<style>
+  :root { color-scheme: light dark; --fg: light-dark(#0f1419, #fff); --bg: light-dark(#fff, #000); --dim: light-dark(#536471, #999); --soft: light-dark(#eff3f4, #1c1f23); --line: light-dark(#cfd9de, #2f3336); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 320px; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/20px -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h2 { font-size: 14px; margin: 16px 0 6px; } h2:first-child { margin-top: 0; }
+  label.view { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 10px; cursor: pointer; } label.view:hover { background: var(--soft); } input[type=radio] { accent-color: #1d9bf0; width: 16px; height: 16px; margin: 0; }
+  form { display: flex; gap: 8px; } input[type=text] { flex: 1; min-width: 0; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: none; color: inherit; font: inherit; }
+  button { height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  ul { list-style: none; padding: 0; margin-top: 6px; max-height: 160px; overflow-y: auto; } li { display: flex; align-items: center; justify-content: space-between; height: 36px; } li button, #forget { background: var(--soft); color: var(--fg); height: 30px; font-weight: 500; }
+  footer { flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--dim); } p { color: var(--dim); }
+</style>
+<h2>View</h2>
+<div id="views"></div>
+<h2><label for="name">My people</label></h2>
+<form><input type="text" id="name" placeholder="@name" autocomplete="off" spellcheck="false"><button>Add</button></form>
+<p id="wrong" role="alert"></p>
+<ul id="people"></ul>
+<footer><span id="count"></span><button id="forget">Delete posts</button></footer>
+<script src="popup.js"></script>
+</html>

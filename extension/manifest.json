@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Channels for X",
+  "version": "1.0.0",
+  "description": "Five new ways to read your X home feed. Your posts stay on your computer.",
+  "homepage_url": "https://github.com/vidhanm/x-channels",
+  "minimum_chrome_version": "123",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Channels for X", "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["https://x.com/*"], "js": ["reader.js"], "run_at": "document_idle", "world": "MAIN" },
+    { "matches": ["https://x.com/*"], "js": ["sort.js", "style.js", "view.js"], "run_at": "document_idle" }
+  ]
+}
