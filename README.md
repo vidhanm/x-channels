@@ -12,7 +12,9 @@ A Chrome extension with five new ways to read your X (Twitter) home feed. It sor
 4. Click **Load unpacked** and choose the `extension` folder.
 5. Open or reload [x.com/home](https://x.com/home).
 
-Keep the folder. Chrome reads the extension from it.
+Keep the folder. Chrome reads the extension from it. The same steps should work in Edge, Brave and other browsers that are based on Chrome.
+
+**Firefox and Zen (140 or newer), for a test:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `extension/manifest.json`. The browser removes it when you close it.
 
 ## Choose a view
 
@@ -44,6 +46,8 @@ The people and posts in these pictures are invented.
 
 ## Privacy
 
+The short version of the [privacy policy](PRIVACY.md):
+
 - Your posts stay in your browser. The extension has no server and no tracking, and it sends nothing.
 - It does not save posts from protected accounts.
 - **Delete posts** in the toolbar button removes all saved posts.
@@ -59,6 +63,7 @@ There is no build step and there are no dependencies. The tests need Node 22 and
 
 ```sh
 CHROME="/path/to/Chrome for Testing" npm test
+FIREFOX="/path/to/firefox" npm run test:firefox
 ```
 
 `reader.js` reads the loaded posts, `sort.js` chooses the channel, and `view.js` draws the views.

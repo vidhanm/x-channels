@@ -1,7 +1,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
-import { browser } from './browser.mjs';
+const { browser } = await import(process.env.BROWSER === 'firefox' ? './firefox.mjs' : './browser.mjs');
 
 const wait = (ms) => new Promise((g) => setTimeout(g, ms)), SHOTS = process.env.SHOTS;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
